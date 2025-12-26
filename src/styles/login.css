@@ -1,0 +1,223 @@
+.login-container {
+  margin-top: 0px;
+  display: flex;
+  height: 125vh;
+  background-color: var(--color-gray-dark);
+}
+
+.login-left {
+  flex: 0 0 40%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-white);
+  padding: var(--spacing-xxl);
+}
+
+.login-left .logo {
+  max-width: 400px;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.login-right {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-card {
+  background-color: var(--color-white);
+  border-radius: var(--border-radius-lg);
+  padding: var(--spacing-xxl);
+  width: 100%;
+  height: auto;
+  max-width: 500px;
+  box-shadow: var(--shadow-lg);
+}
+
+.login-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--spacing-xl);
+}
+
+.login-card h1 {
+  font-size: var(--font-size-xxlarge);
+  font-weight: 700;
+  color: var(--color-black);
+  margin: 0 0 var(--spacing-xl) 0;
+}
+
+.form-group {
+  margin-bottom: var(--spacing-lg);
+}
+
+.form-group label {
+  display: block;
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  color: var(--color-black);
+  margin-bottom: var(--spacing-sm);
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: var(--spacing-md);
+  font-size: var(--font-size-base);
+  border: 2px solid var(--color-gray-light);
+  border-radius: var(--border-radius);
+  background-color: var(--color-white);
+  transition: border-color var(--transition);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--color-cyan);
+}
+
+.form-group select {
+  background-color: none;
+  color: var(--color-black);
+  cursor: pointer;
+  border-color: var(--color-cyan);
+}
+
+.login-links {
+  display: flex;
+  justify-content: space-between;
+  margin: 10px 0;
+  gap: var(--spacing-md);
+}
+
+.login-links a {
+  color: var(--color-gray-medium);
+  text-decoration: none;
+  font-size: var(--font-size-small);
+  transition: color var(--transition);
+}
+
+.login-links a:hover {
+  color: var(--color-black);
+  text-decoration: underline;
+}
+
+.login-buttons {
+  display: flex;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-xl);
+}
+
+.btn-windows,
+.btn-enter {
+  flex: 1;
+  padding: 15px;
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.btn-windows {
+  background-color: var(--color-blue);
+  color: var(--color-white);
+}
+
+.btn-windows:hover {
+  background-color: var(--color-blue-dark);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-enter {
+  background-color: var(--color-orange);
+  color: var(--color-white);
+}
+
+.btn-enter:hover {
+  background-color: var(--color-orange-dark);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--spacing-xl);
+}
+
+.btn-submit {
+  padding: var(--spacing-md) var(--spacing-xxl);
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  border: none;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  background-color: var(--color-orange);
+  color: var(--color-white);
+  transition: all var(--transition);
+  min-width: 160px;
+}
+
+.btn-submit:hover {
+  background-color: var(--color-orange-dark);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.language-selector {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  background-color: var(--color-white);
+  border: 2px solid var(--color-gray-light);
+  border-radius: var(--border-radius);
+  padding: var(--spacing-sm) var(--spacing-md);
+}
+
+.flag-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.language-dropdown {
+  border: none;
+  background: none;
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  color: var(--color-black);
+  cursor: pointer;
+  padding: var(--spacing-xs);
+}
+
+.language-dropdown:focus {
+  outline: none;
+}
+
+@media (max-width: 768px) {
+  .login-container {
+    flex-direction: column;
+  }
+
+  .login-left {
+    flex: 0 0 auto;
+    padding: var(--spacing-lg);
+  }
+
+  .login-left .logo {
+    max-width: 200px;
+  }
+
+  .login-buttons {
+    flex-direction: column;
+  }
+}

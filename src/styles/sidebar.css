@@ -1,0 +1,464 @@
+/* styles/sidebar.css */
+.sidebar {
+  width: 280px;
+  background: #3b321e;
+  color: rgb(22, 15, 15);
+  height: 100vh;
+  overflow-y: auto;
+  transition: transform 0.3s ease;
+  flex-shrink: 0;
+}
+
+.sidebar-section {
+  margin-bottom: 8px;
+}
+
+.sidebar-title {
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-left: 3px solid transparent;
+}
+
+.sidebar-title:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-left-color: #667eea;
+}
+
+.sidebar-title-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+
+.sidebar-icon {
+  transition: transform 0.3s ease;
+  flex-shrink: 0;
+}
+
+.sidebar-icon.expanded {
+  color: #ea6666;
+}
+
+.sidebar-title-text {
+  font-weight: 700;
+  font-size: 15px;
+  color: #000000;
+}
+
+.sidebar-chevron {
+  transition: transform 0.3s ease;
+  color: #030303;
+  flex-shrink: 0;
+}
+
+.sidebar-chevron.expanded {
+  transform: rotate(180deg);
+  color: #667eea;
+}
+
+.sidebar-menu {
+  padding: 8px 0;
+  animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sidebar-item {
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  color: #c74747;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  border-left: 3px solid transparent;
+}
+
+.sidebar-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #e2e8f0;
+  border-left-color: #475569;
+}
+
+.sidebar-item.active {
+  background: rgba(102, 126, 234, 0.15);
+  color: #000000;
+  border-left-color: #ea6666;
+  font-weight: 800;
+}
+
+.sidebar-item.active::before {
+  content: '';
+  position: absolute;
+  left: 0.5px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6px;
+  height: 6px;
+  background: #558f72;
+  border-radius: 50%;
+}
+
+/* Scrollbar personnalisée */
+.sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+  background: #334155;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background: #475569;
+  border-radius: 3px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+/* Styles pour le header */
+.app-header .header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sidebar-toggle {
+  background: none;
+  border: none;
+  color: #000000;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sidebar-toggle:hover {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+/* Styles pour le contenu principal */
+.main-content {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  transition: margin-left 0.3s ease;
+}
+
+.main-content.expanded {
+  margin-left: 0;
+}
+
+/* Layout du dashboard */
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.dashboard-content {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    z-index: 1000;
+    transform: translateX(-100%);
+  }
+
+  .sidebar:not(.hidden) {
+    transform: translateX(0);
+  }
+
+  .sidebar-title {
+    padding: 16px 20px;
+  }
+
+  .sidebar-item {
+    padding: 12px 20px 12px 52px;
+  }
+
+  .main-content {
+    margin-left: 0 !important;
+    width: 100%;
+  }
+}
+
+/* styles/sidebar.css - AJOUTS PSOUR LES SOUS-ITEMS */
+
+/* Styles pour les items de sidebar avec sous-items */
+.sidebar-item-container {
+  width: 100%;
+  margin-left: 10px;
+}
+
+.sidebar-item-container.level-0 {
+  margin-left: 0;
+
+}
+
+.sidebar-item-container.level-1 {
+  margin-left: 16px;
+}
+
+.sidebar-item-container.level-2 {
+  margin-left: 32px;
+}
+
+.sidebar-item-container.level-3 {
+  margin-left: 48px;
+}
+
+/* Styles pour les items avec sous-menus */
+.sidebar-item.has-subitems {
+  font-weight: 600;
+  padding-right: 50px;
+}
+
+.sidebar-item.has-subitems .sidebar-item-text {
+  flex: 1;
+  text-align: left;
+
+
+}
+
+.sidebar-item-text {
+  font-size: 15px;
+}
+
+/* Chevron pour les sous-items */
+.sidebar-subitem-chevron {
+  transition: transform 0.3s ease;
+  opacity: 0.7;
+  flex-shrink: 0;
+  margin-left: 8px;
+}
+
+.sidebar-subitem-chevron.expanded {
+  transform: rotate(180deg);
+  opacity: 1;
+  color: #180000;
+}
+
+/* Conteneur des sous-items */
+.sidebar-subitems {
+  margin-top: 4px;
+  animation: subItemSlideDown 0.2s ease-out;
+  overflow: hidden;
+}
+
+@keyframes subItemSlideDown {
+  from {
+    opacity: 0;
+    max-height: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    max-height: 500px;
+    transform: translateY(0);
+  }
+}
+
+/* Ajustement des items avec sous-items pour l'alignement */
+.sidebar-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 10px 20px 10px 52px;
+  text-align: left;
+  background: none;
+  border: none;
+  color: #40a078;
+  font-size: 18px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  border-left: 3px solid transparent;
+  font-family: inherit;
+}
+
+/* Ajustement du pseudo-element pour les items actifs avec sous-items */
+.sidebar-item.has-subitems.active::before {
+  left: 32px;
+}
+
+/* Styles spécifiques pour les différents niveaux */
+.sidebar-item-container.level-1 .sidebar-item {
+  background-color: red;
+  padding-left: 68px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.sidebar-item-container.level-1 .sidebar-item.active::before {
+  left: 48px;
+}
+
+.sidebar-item-container.level-2 .sidebar-item {
+  padding-left: 84px;
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.sidebar-item-container.level-2 .sidebar-item.active::before {
+  left: 64px;
+}
+
+.sidebar-item-container.level-3 .sidebar-item {
+  padding-left: 100px;
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.sidebar-item-container.level-3 .sidebar-item.active::before {
+  left: 80px;
+}
+
+/* Couleurs de FOND spécifiques pour les sous-items */
+.sidebar-item-container.level-1 .sidebar-item {
+
+  background-color: #148ad3
+    /* Fond vert très léger */
+}
+
+.sidebar-item-container.level-2 .sidebar-item {
+  background-color: rgba(2, 42, 88, 0.1);
+  /* Fond vert encore plus léger */
+}
+
+.sidebar-item-container.level-3 .sidebar-item {
+  background-color: rgba(2, 42, 88, 0.1);
+  /* Fond vert très subtil */
+}
+
+/* Garder la couleur du texte originale */
+.sidebar-item-container.level-1 .sidebar-item,
+.sidebar-item-container.level-2 .sidebar-item,
+.sidebar-item-container.level-3 .sidebar-item {
+  color: #ffffff;
+  /* Garder la couleur texte bleue d'origine */
+}
+
+/* États hover pour les sous-items */
+.sidebar-item-container.level-1 .sidebar-item:hover {
+  background-color: rgba(22, 19, 179, 0.2);
+}
+
+.sidebar-item-container.level-2 .sidebar-item:hover {
+  background-color: rgba(70, 161, 67, 0.15);
+}
+
+.sidebar-item-container.level-3 .sidebar-item:hover {
+  background-color: rgba(60, 150, 67, 0.1);
+}
+
+/* États actifs pour les sous-items */
+.sidebar-item-container.level-1 .sidebar-item.active {
+  background-color: rgba(100, 208, 90, 0.25);
+  color: #000000;
+  /* Texte noir pour mieux contraster */
+}
+
+.sidebar-item-container.level-2 .sidebar-item.active {
+  background-color: rgba(70, 161, 67, 0.2);
+  color: #000000;
+}
+
+.sidebar-item-container.level-3 .sidebar-item.active {
+  background-color: rgba(60, 150, 67, 0.15);
+  color: #000000;
+}
+
+/* Hover states pour les différents niveaux */
+.sidebar-item-container.level-1 .sidebar-item:hover {
+  background: rgba(0, 3, 10, 0.03);
+  color: #000000;
+}
+
+.sidebar-item-container.level-2 .sidebar-item:hover {
+  background: rgba(0, 3, 10, 0.03);
+  color: #000000;
+}
+
+.sidebar-item-container.level-3 .sidebar-item:hover {
+  background: rgba(0, 3, 10, 0.03);
+  color: #000000;
+}
+
+/* États actifs pour les différents niveaux */
+.sidebar-item-container.level-1 .sidebar-item.active {
+  background: rgba(234, 102, 102, 0.12);
+}
+
+.sidebar-item-container.level-2 .sidebar-item.active {
+  background: rgba(102, 126, 234, 0.10);
+}
+
+.sidebar-item-container.level-3 .sidebar-item.active {
+  background: rgba(102, 126, 234, 0.08);
+}
+
+/* Responsive pour les sous-items */
+@media (max-width: 768px) {
+  .sidebar-item-container.level-1 .sidebar-item {
+    padding-left: 60px;
+  }
+
+  .sidebar-item-container.level-2 .sidebar-item {
+    padding-left: 72px;
+  }
+
+  .sidebar-item-container.level-3 .sidebar-item {
+    padding-left: 84px;
+  }
+
+  .sidebar-item.has-subitems {
+    padding-right: 36px;
+  }
+}
+
+/* Transition pour la fermeture des sous-menus */
+.sidebar-subitems.closing {
+
+  animation: subItemSlideUp 0.2s ease-out;
+}
+
+@keyframes subItemSlideUp {
+  from {
+    opacity: 1;
+    max-height: 500px;
+    transform: translateY(0);
+  }
+
+  to {
+    opacity: 0;
+    max-height: 0;
+    transform: translateY(-5px);
+  }
+}

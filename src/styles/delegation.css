@@ -1,0 +1,44 @@
+.delegation-content-header h3 {
+    color: black
+}
+
+.delegation-subtitle {
+    color: black
+}
+
+.delegation-module-content {
+    color: black;
+}
+
+.filters-grid {
+    color: black;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
+}
+
+.filter-group {
+    display: flex;
+    align-items: center;
+    gap: 30px
+}
+
+.filter-select {
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.filter-input {
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.btn-clear-filter {
+    background-color: red;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+}

@@ -1,0 +1,241 @@
+.pointeuse-container {
+    padding: 24px;
+    background: #f8fafc;
+    min-height: calc(100vh - 80px);
+}
+
+.data-table th,
+.data-table td {
+    padding: 12px 8px;
+    font-size: 18px;
+}
+
+.actions {
+    display: flex;
+    gap: 4px;
+    flex-wrap: nowrap;
+}
+
+.actions button {
+    padding: 6px 8px;
+    min-width: auto;
+}
+
+/* =========================== */
+/*         MODAL REWORK        */
+/* =========================== */
+
+/* Overlay */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    padding: 20px;
+    overflow: auto;
+}
+
+/* Contenu principal */
+.modal-content {
+    background: #ffffff;
+    border-radius: 12px;
+    width: 90vw;
+    max-width: 1200px;
+    max-height: 95vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+    animation: modalFade 0.25s ease-out;
+    overflow: hidden;
+    /* important */
+}
+
+/* Animation entrée */
+@keyframes modalFade {
+    from {
+        transform: scale(0.95);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Header */
+.modal-header {
+    padding: 16px 24px;
+    border-bottom: 1px solid #e2e8f0;
+    background: #f8fafc;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.modal-header h2 {
+    font-size: 18px;
+    margin: 0;
+}
+
+/* Bouton close */
+.close-button {
+    background: transparent;
+    font-size: 26px;
+    border: none;
+    cursor: pointer;
+    line-height: 1;
+    padding: 0 6px;
+    color: #444;
+    transition: 0.2s;
+}
+
+.close-button:hover {
+    color: #000;
+    transform: scale(1.1);
+}
+
+/* Form contenu (scrollable) */
+.modal-form {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 20px 24px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* Grille */
+.modal-form .form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+/* Form bases */
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #374151;
+}
+
+.form-group input {
+    padding: 10px 12px;
+    height: 40px;
+    font-size: 14px;
+    border-radius: 6px;
+    border: 1px solid #d1d5db;
+    background: white;
+}
+
+/* Form-group-2 spécifiques */
+.form-group-2 {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group-2 select {
+    margin-top: 15px;
+    margin-bottom: 15px;
+    padding: 10px 12px;
+    height: 40px;
+    font-size: 14px;
+    border-radius: 6px;
+    border: 2px solid #86dafc !important;
+    background: #e8f5f4 !important;
+    color: #000000 !important;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23000000'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 16px;
+    padding-right: 40px;
+}
+
+/* Focus styles */
+.form-group input:focus,
+.form-group-2 select:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+/* Footer du modal */
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 20px;
+    padding: 20px 24px;
+    border-top: 1px solid #e2e8f0;
+    background: #f8fafc;
+    flex-shrink: 0;
+}
+
+/* =========================== */
+/*          RESPONSIVE         */
+/* =========================== */
+
+@media (max-width: 1200px) {
+    .data-table {
+        font-size: 12px;
+    }
+
+    .data-table th,
+    .data-table td {
+        padding: 8px 6px;
+    }
+
+    .modal-content {
+        width: 95vw;
+        max-width: 1000px;
+    }
+
+    .modal-form .form-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .pointeuse-container {
+        padding: 16px;
+    }
+
+    .table-header {
+        flex-direction: column;
+        gap: 16px;
+        align-items: stretch;
+    }
+
+    .data-table {
+        display: block;
+        overflow-x: auto;
+    }
+
+    .modal-actions {
+        flex-direction: column;
+    }
+
+    .modal-form .form-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .modal-content {
+        width: 98vw;
+        margin: 10px;
+    }
+
+    .modal-form {
+        padding: 16px 20px;
+    }
+}

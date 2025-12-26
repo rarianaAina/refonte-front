@@ -1,0 +1,597 @@
+.processus-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 10px;
+}
+
+.processus-modal {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+    animation: processus-modal-appear 0.3s ease-out;
+    height: 122vh;
+    max-height: 122vh;
+    width: 95%;
+}
+
+.processus-modal-fullpage {
+    max-width: 1400px;
+    min-height: 80vh;
+    width: 95%;
+    margin: 0 auto;
+}
+
+@keyframes processus-modal-appear {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.processus-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    border-bottom: 1px solid #e2e8f0;
+    background: #f8fafc;
+    border-radius: 8px 8px 0 0;
+    flex-shrink: 0;
+}
+
+.processus-modal-title {
+    margin: 0;
+    font-size: 1.5rem;
+    color: #2d3748;
+    font-weight: 600;
+}
+
+.processus-modal-close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #718096;
+    padding: 0;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+.processus-modal-close:hover {
+    background-color: #e2e8f0;
+    color: #4a5568;
+}
+
+.processus-modal-form {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+}
+
+.processus-form-grid {
+    /* background-color: #38a169; */
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 8px;
+    padding: 8px;
+    flex: 1;
+    overflow: hidden;
+    height: 110vh;
+}
+
+.processus-form-section {
+    border: 1px solid #e7eef7;
+    border-radius: 8px;
+    background: #ffffff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.processus-section-main {
+    grid-column: 1 / 2;
+    grid-row: 1 / 2;
+}
+
+.processus-section-etapes {
+    grid-column: 2 / 3;
+    grid-row: 1 / 3;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.processus-section-evenements {
+    grid-column: 1 / 2;
+    grid-row: 2 / 3;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.processus-section-title {
+    margin-top: 5px;
+    font-size: 1.2rem;
+    color: #2d3748;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.processus-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.processus-section-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.processus-form-group {
+    margin-bottom: 20px;
+    flex-shrink: 0;
+}
+
+.processus-required-label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #4a5568;
+    font-size: 14px;
+}
+
+.processus-required-label::after {
+    content: " *";
+    color: #e53e3e;
+}
+
+.processus-form-input,
+.processus-form-select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e0;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #2d3748;
+    background-color: white;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.processus-form-input:focus,
+.processus-form-select:focus {
+    outline: none;
+    border-color: #3182ce;
+    box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.1);
+}
+
+.processus-form-input:disabled,
+.processus-form-select:disabled {
+    background-color: #f7fafc;
+    color: #a0aec0;
+    cursor: not-allowed;
+}
+
+.processus-radio-group {
+    display: flex;
+    gap: 24px;
+    margin-top: 8px;
+}
+
+.processus-radio-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.processus-radio-input {
+    margin: 0;
+    cursor: pointer;
+}
+
+.processus-radio-text {
+    color: #4a5568;
+    font-size: 14px;
+}
+
+/* Contenu scrollable à l'intérieur des sections */
+.processus-section-content {
+    flex: 1;
+    overflow-y: auto;
+    min-height: 0;
+}
+
+.processus-table-container {
+    flex: 1;
+    overflow-y: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    background: white;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.processus-mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+    flex-shrink: 0;
+}
+
+.processus-table-head {
+    background: #f7fafc;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.processus-table-header {
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 600;
+    color: #4a5568;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.processus-table-body {
+    background: white;
+    flex: 1;
+    overflow-y: auto;
+}
+
+.processus-table-row {
+    border-bottom: 1px solid #edf2f7;
+    transition: background-color 0.2s;
+}
+
+.processus-table-row:hover {
+    background-color: #f8fafc;
+}
+
+.processus-table-cell {
+    padding: 12px 16px;
+    color: #2d3748;
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+.processus-etape-name {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.processus-etape-notfound {
+    color: #a0aec0;
+    font-size: 12px;
+    font-style: italic;
+}
+
+.processus-etape-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.processus-etape-badge-initial {
+    background-color: #ebf8ff;
+    color: #3182ce;
+    border: 1px solid #bee3f8;
+}
+
+.processus-etape-badge-final {
+    background-color: #f0fff4;
+    color: #38a169;
+    border: 1px solid #c6f6d5;
+}
+
+.processus-table-footer {
+    padding: 12px 16px;
+    border-top: 1px solid #e2e8f0;
+    background: #f7fafc;
+    flex-shrink: 0;
+}
+
+.processus-table-summary {
+    margin: 0;
+    color: #718096;
+    font-size: 14px;
+    text-align: right;
+    font-style: italic;
+}
+
+.processus-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 20px 24px;
+    border-top: 1px solid #e2e8f0;
+    background: #f8fafc;
+    border-radius: 0 0 8px 8px;
+    flex-shrink: 0;
+}
+
+/* États de chargement et vides */
+.processus-loading-text {
+    color: #718096;
+    font-size: 14px;
+    font-style: italic;
+}
+
+.processus-loading-state,
+.processus-empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    background: #f8fafc;
+    border-radius: 6px;
+    border: 1px dashed #cbd5e0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.processus-loading-message,
+.processus-empty-message {
+    color: #718096;
+    margin: 0 0 8px 0;
+    font-size: 15px;
+}
+
+.processus-help-text {
+    color: #a0aec0;
+    margin: 0;
+    font-size: 14px;
+    font-style: italic;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .processus-form-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto;
+    }
+
+    .processus-section-main {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .processus-section-etapes {
+        grid-column: 1;
+        grid-row: 2;
+        min-height: 400px;
+    }
+
+    .processus-section-evenements {
+        grid-column: 1;
+        grid-row: 3;
+    }
+
+    .processus-modal-fullpage {
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .processus-modal-fullpage {
+        width: 100%;
+        max-height: 100vh;
+        border-radius: 0;
+        margin: 0;
+    }
+
+    .processus-modal-overlay {
+        padding: 0;
+    }
+
+    .processus-form-grid {
+        padding: 16px;
+        gap: 16px;
+    }
+
+    .processus-form-section {
+        padding: 16px;
+    }
+
+    .processus-section-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .processus-modal-actions {
+        padding: 16px;
+    }
+
+    .processus-modal-header {
+        padding: 16px;
+    }
+}
+
+/* Styles pour le formulaire d'ajout d'étape intégré */
+.processus-add-etape-container {
+    margin-bottom: 20px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #f8fafc;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.processus-add-etape-form {
+    background: white;
+}
+
+.processus-add-etape-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    background: #f1f5f9;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.processus-add-etape-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.processus-add-etape-close {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    color: #64748b;
+    padding: 0;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+.processus-add-etape-close:hover {
+    background-color: #e2e8f0;
+    color: #475569;
+}
+
+.processus-add-etape-form-content {
+    padding: 20px;
+}
+
+.processus-add-etape-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #e2e8f0;
+}
+
+/* Scrollbar personnalisée */
+.processus-table-body::-webkit-scrollbar {
+    width: 6px;
+}
+
+.processus-table-body::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.processus-table-body::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+}
+
+.processus-table-body::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* Styles pour le formulaire d'ajout d'événement intégré */
+.processus-add-evenement-container {
+    margin-bottom: 20px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #f8fafc;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.processus-add-evenement-form {
+    background: white;
+}
+
+.processus-add-evenement-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    background: #f1f5f9;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.processus-add-evenement-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.processus-add-evenement-close {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    color: #64748b;
+    padding: 0;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+.processus-add-evenement-close:hover {
+    background-color: #e2e8f0;
+    color: #475569;
+}
+
+.processus-add-evenement-form-content {
+    padding: 20px;
+}
+
+.processus-add-evenement-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #e2e8f0;
+}

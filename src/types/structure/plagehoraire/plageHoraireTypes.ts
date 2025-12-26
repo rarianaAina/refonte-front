@@ -1,0 +1,59 @@
+export interface PlageHoraire {
+    idPlageHoraire: number;
+    code: string;
+    ie1: number;
+    e1: string;
+    ie2: number;
+    e2: string;
+    ie3: number;
+    e3: string;
+    ie4: number;
+    e4: string;
+    iPause: number;
+    pause: number;
+    s1: string;
+    s2: string;
+    s3: string;
+    s4: string;
+    hequivabs: number;
+    isam: number;
+    es: string;
+    ss: string;
+    tol_ret: number;
+    tempPrep: number;
+    iTempsPrep: number;
+    rupture: number;
+    tol_sortie: number;
+    iptPause1: number;
+    ptPause1: number;
+    iptPause2: number;
+    ptPause2: number;
+    jourDebut: string;
+    jourFin: string;
+    idJournee: number;
+    nbJour: number;
+    hebdo: number;
+}
+
+export interface CreatePlageHoraireData {
+    code: string;
+    e1: string;
+    e2: string;
+    e3: string;
+    e4: string;
+    s1: string;
+    s2: string;
+    s3: string;
+    s4: string;
+    pause: number;
+    ptPause1: number;
+    ptPause2: number;
+    tol_ret: number;
+    tol_sortie: number;
+    rupture: number;
+    es: string;
+    ss: string;
+    idJournee: number;
+    nbJour: number;
+    hebdo: number;
+}

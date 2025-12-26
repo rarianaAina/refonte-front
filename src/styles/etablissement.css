@@ -1,0 +1,257 @@
+/* Styles Établissement avec titres - Version compacte */
+
+/* Container principal */
+.eta-form-container {
+  width: 100%;
+  margin: 0;
+  padding: 8px;
+  background: white;
+}
+
+/* Tabs */
+.eta-tabs {
+  display: flex;
+  border-bottom: 1px solid #ddd;
+  margin-bottom: 12px;
+}
+
+.eta-tab {
+  padding: 6px 16px;
+  background: none;
+  border: none;
+  font-size: 13px;
+  color: #666;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  flex: 1;
+  text-align: center;
+}
+
+.eta-tab-active {
+  color: #007bff;
+  border-bottom-color: #007bff;
+  font-weight: 500;
+}
+
+/* Tab content */
+.eta-tab-content {
+  width: 100%;
+}
+
+/* Sections avec titres compacts */
+.eta-section {
+  margin-bottom: 8px;
+  /* Réduit de 16px à 8px */
+}
+
+.eta-section-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+  margin: 0 0 4px 0;
+  /* Réduit les marges */
+  padding: 4px 0;
+  background: #f9fafb;
+  border-left: 3px solid #007bff;
+  padding-left: 8px;
+  border-radius: 2px;
+}
+
+/* Grille très compacte */
+.eta-fields-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 5px 10px;
+  /* Réduit de 6px à 5px vertical */
+  margin-bottom: 6px;
+}
+
+.eta-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.eta-field-full {
+  grid-column: 1 / -1;
+}
+
+.eta-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: #555;
+  margin-bottom: 1px;
+  /* Réduit de 2px à 1px */
+}
+
+.eta-input {
+  padding: 4px 6px;
+  font-size: 13px;
+  height: 26px;
+  /* Réduit de 28px à 26px */
+  border: 1px solid #d1d5db;
+  border-radius: 3px;
+  background: white;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.eta-input:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.1);
+}
+
+/* Parameter Tab compact avec titres */
+.eta-params-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 5px 10px;
+}
+
+.eta-param-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 26px;
+  /* Réduit de 28px à 26px */
+}
+
+.eta-param-label {
+  min-width: 140px;
+  font-size: 12px;
+  color: #555;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+.eta-param-input {
+  padding: 4px 6px;
+  font-size: 13px;
+  border: 1px solid #d1d5db;
+  border-radius: 3px;
+  height: 26px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+select.eta-param-input {
+  appearance: none;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12"><path fill="%23666" d="M6 9L1 4h10z"/></svg>');
+  background-repeat: no-repeat;
+  background-position: right 6px center;
+  padding-right: 24px;
+}
+
+.eta-param-checkbox {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
+
+.eta-param-checkbox-row {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Actions */
+.eta-actions {
+  display: flex;
+  align-items: center;
+  gap: 100px;
+  justify-content: space_between;
+  Margin: 50px 200px 10px 200px;
+
+}
+
+.eta-btn {
+  padding: 6px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  flex: 1;
+}
+
+.eta-btn-primary {
+  background: #007bff;
+  color: white;
+}
+
+.eta-btn-primary:hover {
+  background: #0056b3;
+}
+
+.eta-btn-secondary {
+  background: #6c757d;
+  color: white;
+}
+
+.eta-btn-secondary:hover {
+  background: #545b62;
+}
+
+/* Messages */
+.eta-loading,
+.eta-error,
+.eta-saving,
+.eta-message {
+  padding: 6px 10px;
+  margin-bottom: 8px;
+  border-radius: 3px;
+  font-size: 13px;
+}
+
+.eta-error {
+  background: #fef2f2;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+}
+
+.eta-success {
+  background: #f0fdf4;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .eta-form-container {
+    padding: 6px;
+  }
+
+  .eta-fields-grid,
+  .eta-params-grid {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .eta-param-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .eta-param-label {
+    min-width: auto;
+    width: 100%;
+  }
+
+  .eta-param-input {
+    width: 100%;
+  }
+
+  .eta-param-checkbox-row {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .eta-actions {
+    flex-direction: column;
+    gap: 6px;
+  }
+}
